@@ -40,19 +40,21 @@ app.get('/products', async (req, res) => {
     const {data, error} = await supabase
         .from('products')
         .select().order('id')
-    return res.send(error);
-    console.log(`lists all products${data}`);
+    if (error) {
+        return res.send(error);
+    }
+    res.send(data);
 });
 
 app.get('/products/:id', async (req, res) => {
-    console.log("id = " + req.params.id);
     const {data, error} = await supabase
         .from('products')
         .select()
         .eq('id', req.params.id)
+    if (error) {
+        return res.send(error);
+    }
     res.send(data);
-
-    console.log("retorno "+ data);
 });
 
 app.post('/products', async (req, res) => {
