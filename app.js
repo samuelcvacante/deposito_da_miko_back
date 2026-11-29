@@ -32,15 +32,15 @@ app.use(bodyParser.urlencoded({extended: true}));
 app.use(bodyParser.json());
 
 const supabase = 
-    supabaseClient.createClient('https://minhaurl', 
-        'minhaAPIKey')
+    supabaseClient.createClient('https://ahfiugfkslimhnzoncam.supabase.co', 
+        'sb_publishable_y26HBByuDk1t7Er5JiYEkw_K1XA8C5G')
 
 
 app.get('/products', async (req, res) => {
     const {data, error} = await supabase
         .from('products')
-        .select()
-    res.send(data);
+        .select().order('id')
+    return res.send(error);
     console.log(`lists all products${data}`);
 });
 
